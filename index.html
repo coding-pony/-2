@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>保卫萝卜 - 塔防小游戏</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="game-container">
+    <header id="game-header">
+      <div class="logo">🥕 保卫萝卜</div>
+      <div class="stats">
+        <span class="coin-display">🪙 <span id="coins">200</span></span>
+        <span class="life-display">❤️ <span id="lives">10</span></span>
+        <span class="wave-display">波次 <span id="wave">1</span>/<span id="total-waves">5</span></span>
+      </div>
+      <div class="header-actions">
+        <span id="placement-hint" class="placement-hint hidden">👆 点击地图上<strong>黄色格子</strong>放置炮塔</span>
+        <button id="btn-start-wave" class="btn btn-primary">开始下一波</button>
+        <button id="btn-pause" class="btn btn-secondary">暂停</button>
+      </div>
+    </header>
+
+    <main id="game-main">
+      <canvas id="game-canvas"></canvas>
+      <div id="game-overlay">
+        <div id="start-screen">
+          <h1>🥕 保卫萝卜</h1>
+          <p>消灭怪物，保护萝卜！击碎场景中的道具可获得金币与奖励。</p>
+          <button id="btn-play" class="btn btn-large">开始游戏</button>
+          <div class="level-select">
+            <span>选择关卡：</span>
+            <select id="level-select"></select>
+          </div>
+        </div>
+        <div id="victory-screen" class="hidden">
+          <h1>🎉 胜利！</h1>
+          <p>萝卜安全了！</p>
+          <button id="btn-next-level" class="btn btn-large">下一关</button>
+        </div>
+        <div id="defeat-screen" class="hidden">
+          <h1>😢 萝卜被吃掉了</h1>
+          <button id="btn-retry" class="btn btn-large">再试一次</button>
+        </div>
+      </div>
+    </main>
+
+    <aside id="tower-panel">
+      <span class="panel-title">选择炮塔 <span class="drag-hint">（拖动到地图放置）</span></span>
+      <div class="tower-list">
+        <div class="tower-card" data-tower="cannon" data-cost="80" draggable="true">
+          <div class="tower-icon cannon-icon">💣</div>
+          <div class="tower-info">
+            <span class="tower-name">火炮</span>
+            <span class="tower-cost">80🪙</span>
+            <span class="tower-desc">范围伤害</span>
+          </div>
+        </div>
+        <div class="tower-card" data-tower="arrow" data-cost="60" draggable="true">
+          <div class="tower-icon arrow-icon">🏹</div>
+          <div class="tower-info">
+            <span class="tower-name">箭塔</span>
+            <span class="tower-cost">60🪙</span>
+            <span class="tower-desc">攻速快</span>
+          </div>
+        </div>
+        <div class="tower-card" data-tower="frost" data-cost="100" draggable="true">
+          <div class="tower-icon frost-icon">❄️</div>
+          <div class="tower-info">
+            <span class="tower-name">冰塔</span>
+            <span class="tower-cost">100🪙</span>
+            <span class="tower-desc">减速</span>
+          </div>
+        </div>
+        <div class="tower-card" data-tower="laser" data-cost="120" draggable="true">
+          <div class="tower-icon laser-icon">⚡</div>
+          <div class="tower-info">
+            <span class="tower-name">激光</span>
+            <span class="tower-cost">120🪙</span>
+            <span class="tower-desc">穿透</span>
+          </div>
+        </div>
+      </div>
+      <div id="tower-upgrade" class="upgrade-panel hidden">
+        <h4>升级 / 出售</h4>
+        <button id="btn-upgrade" class="btn btn-small">升级 (-<span id="upgrade-cost">0</span>🪙)</button>
+        <button id="btn-sell" class="btn btn-small btn-danger">出售</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/props.js"></script>
+  <script src="js/enemy.js"></script>
+  <script src="js/tower.js"></script>
+  <script src="js/projectile.js"></script>
+  <script src="js/particle.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
